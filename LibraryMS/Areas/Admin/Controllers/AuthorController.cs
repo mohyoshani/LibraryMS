@@ -15,14 +15,14 @@ namespace LibraryMS.Areas.Admin.Controllers
         }
         public async Task<IActionResult> Index(int page = 1, string? query = null)
         {
-            var authors = await _authorRepo.GetAllAsync(cancellationToken: default, Tracked: false);
+            var authors = await _authorRepo.GetAllAsync( null, cancellationToken: default, Tracked: false , a => a.Include(a => a.Books));
 
             //search 
 
             var filter = query?.ToLower().Trim();
             if (!string.IsNullOrEmpty(filter))
             {
-                authors = await _authorRepo.GetAllAsync(a => a.Name.Contains(filter));
+                authors = await _authorRepo.GetAllAsync(a => a.Name.Contains(filter)  , cancellationToken: default , false , a=>a.Include(a=>a.Books));
 
             }
 

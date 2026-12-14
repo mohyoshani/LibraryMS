@@ -6,8 +6,8 @@ namespace LibraryMS.Repoistories
     {
         protected readonly ApplicationDbContext _Context;
         protected readonly DbSet<T> _dbSet;
-        protected readonly ILogger _logger;
-        public Repository(ApplicationDbContext context, ILogger logger)
+        protected readonly ILogger<Repository<T>> _logger;
+        public Repository(ApplicationDbContext context, ILogger<Repository<T>> logger)
         {
             _Context = context;
             _dbSet = context.Set<T>();
