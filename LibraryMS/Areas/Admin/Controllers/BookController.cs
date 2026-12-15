@@ -10,12 +10,14 @@ namespace LibraryMS.Areas.Admin.Controllers
         private readonly IRepository<Author> _authorRepo;
         private readonly IRepository<Publisher> _publisherRepo;
         private readonly IRepository<Category> _categoryRepo;
-        public BookController(IRepository<Book> bookRepo, IRepository<Author> authorRepo, IRepository<Publisher> publisherRepo, IRepository<Category> categoryRepo)
+        private readonly IFileHandler _fileHandler;
+        public BookController(IRepository<Book> bookRepo, IRepository<Author> authorRepo, IRepository<Publisher> publisherRepo, IRepository<Category> categoryRepo , IFileHandler fileHandler)
         {
             _bookRepo = bookRepo;
             _authorRepo = authorRepo;
             _publisherRepo = publisherRepo;
             _categoryRepo = categoryRepo;
+            _fileHandler = fileHandler;
         }
         public async Task<IActionResult> Index(int page = 1, string? query = null)
         {
@@ -51,7 +53,7 @@ namespace LibraryMS.Areas.Admin.Controllers
 
             var viewModel = new CreateBookViewModel
             {
-                book = new Book(),
+             
                 authors = authors,
                 publishers = publishers,
                 categories = categories
@@ -74,7 +76,23 @@ namespace LibraryMS.Areas.Admin.Controllers
                 model.categories = categories;
                 return View(model);
             }
-            var book = model.Adapt<Book>();
+
+ 
+
+            var coverImage = model.CoverImageFile is not null ? await _fileHandler.CreateFileAsync(model.CoverImageFile) : string.Empty;
+            var book = new Book
+            {
+                Title = model.Title,
+                ISBN = model.ISBN,
+                Description = model.Description,
+                Price = model.Price,
+                Quantity = model.Quantity,
+                PublishedDate = model.PublishedDate,
+                AuthorId = model.AuthorId,
+                PublisherId = model.PublisherId,
+                CategoryId = model.CategoryId,
+                CoverImage = coverImage
+            };
             await _bookRepo.CreateAsync(book, cancellationToken: default);
 
             //without mapster
@@ -87,7 +105,6 @@ namespace LibraryMS.Areas.Admin.Controllers
         }
 
         [HttpGet]
-
         public async Task<IActionResult> Update(int id)
         {
             var book = await _bookRepo.GetOneAsync(b=>b.Id == id, cancellationToken: default, Tracked: false);
@@ -99,10 +116,21 @@ namespace LibraryMS.Areas.Admin.Controllers
             var authors = await _authorRepo.GetAllAsync(cancellationToken: default, Tracked: false);
             var publishers = await _publisherRepo.GetAllAsync(cancellationToken: default, Tracked: false);
             var categories = await _categoryRepo.GetAllAsync(cancellationToken: default, Tracked: false);
+            var image = book.CoverImage is not null ? await _fileHandler.GetOldFilePath(book.CoverImage) : string.Empty;
 
             var viewModel = new UpdateBookViewModel
             {
-                book = book,
+                Id = book.Id,
+                Title = book.Title,
+                ISBN = book.ISBN,
+                Description = book.Description,
+                Price = book.Price,
+                Quantity = book.Quantity,
+                PublishedDate = book.PublishedDate,
+                AuthorId = book.AuthorId,
+                PublisherId = book.PublisherId,
+                CategoryId = book.CategoryId,
+                ExistingCoverImage = book.CoverImage,
                 authors = authors,
                 publishers = publishers,
                 categories = categories
@@ -113,9 +141,13 @@ namespace LibraryMS.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-
-        public async Task<IActionResult> Update(UpdateBookViewModel model)
+        public async Task<IActionResult> Update(int id  , UpdateBookViewModel model)
         {
+            var existingBook = await _bookRepo.GetOneAsync(b => b.Id == id, cancellationToken: default, Tracked: false);
+            if (existingBook == null)
+            {
+                return NotFound();
+            }
             if (!ModelState.IsValid)
             {
                 var authors = await _authorRepo.GetAllAsync(cancellationToken: default, Tracked: false);
@@ -124,12 +156,28 @@ namespace LibraryMS.Areas.Admin.Controllers
                 model.authors = authors;
                 model.publishers = publishers;
                 model.categories = categories;
+                model.ExistingCoverImage = existingBook.CoverImage;
                 return View(model);
             }
-            var book = model.Adapt<Book>();
+
+            var coverImage = model.CoverImageFile is not null ? await _fileHandler.CreateFileAsync(model.CoverImageFile) : existingBook.CoverImage;
+            var book = new Book
+            {
+                Id = id,   //to ensure the existing book is updated rather than creating a new one
+                Title = model.Title,
+                ISBN = model.ISBN,
+                Description = model.Description,
+                Price = model.Price,
+                Quantity = model.Quantity,
+                PublishedDate = model.PublishedDate,
+                AuthorId = model.AuthorId,
+                PublisherId = model.PublisherId,
+                CategoryId = model.CategoryId,
+                CoverImage = coverImage
+            };
             _bookRepo.Update(book);
             await _bookRepo.CommitChangesAsync(cancellationToken: default);
-            TempData["Success"] = "Book updated successfully.";
+            TempData["Warning"] = "Book updated successfully.";
             return RedirectToAction(nameof(Index));
         }
 

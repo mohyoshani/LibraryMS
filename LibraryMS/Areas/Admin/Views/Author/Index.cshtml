@@ -61,15 +61,14 @@
                                 </td>
                                 <td>
                                     <a asp-action="Update" asp-route-id="@author.Id" class="btn btn-sm btn-warning">Update</a>
-                                    <form asp-action="Delete" asp-route-id="@author.Id" method="post" class="d-inline delete-form" id="deleteAuthorForm">
-                                        @Html.AntiForgeryToken()
-                                        <button type="button"
-                                                class="btn btn-sm btn-danger delete-author-btn"
-                                                data-author-id="@author.Id"
-                                                data-author-name="@author.Name">
-                                            Delete
-                                        </button>
-                                    </form>
+                                    
+                                    <button type="button"
+                                            class="btn btn-sm btn-danger delete-author-btn"
+                                            data-author-id="@author.Id"
+                                            data-author-name="@author.Name">
+                                        Delete
+                                    </button>
+                             
                                 </td>
                             </tr>
                         }
@@ -86,6 +85,9 @@
     </div>
 </div>
 
+<form id="deleteAuthorForm" method="post" class="d-none">
+    @Html.AntiForgeryToken()
+</form>
 <!-- Pagination -->
 @if (Model.totalPages > 1)
 {

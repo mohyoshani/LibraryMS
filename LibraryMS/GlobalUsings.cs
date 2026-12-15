@@ -6,3 +6,5 @@ global using LibraryMS.Utilities;
 global using LibraryMS.Repoistories;
 global using LibraryMS.ViewModels;
 global using Microsoft.AspNetCore.Mvc;
+global using LibraryMS;
+global using LibraryMS.Helper;
