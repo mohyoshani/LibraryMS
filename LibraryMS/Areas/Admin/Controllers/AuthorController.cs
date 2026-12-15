@@ -22,7 +22,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             var filter = query?.ToLower().Trim();
             if (!string.IsNullOrEmpty(filter))
             {
-                authors = await _authorRepo.GetAllAsync(a => a.Name.Contains(filter)  , cancellationToken: default , false , a=>a.Include(a=>a.Books));
+                authors = await _authorRepo.GetAllAsync(a => a.Name.Contains(filter));
 
             }
 
@@ -64,6 +64,8 @@ namespace LibraryMS.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
             var author  = await _authorRepo.GetOneAsync(a=>a.Id == id , cancellationToken: default);
@@ -74,7 +76,7 @@ namespace LibraryMS.Areas.Admin.Controllers
 
             _authorRepo.Delete(author);
             await _authorRepo.CommitChangesAsync(cancellationToken: default);
-            TempData["Success"] = "Author deleted successfully.";
+            TempData["Error"] = "Author deleted successfully.";
             return RedirectToAction(nameof(Index));
 
         }
@@ -99,7 +101,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             }
             _authorRepo.Update(author);
             await _authorRepo.CommitChangesAsync(cancellationToken: default);
-            TempData["Success"] = "Author updated successfully.";
+            TempData["Warning"] = "Author updated successfully.";
             return RedirectToAction(nameof(Index));
         }
 

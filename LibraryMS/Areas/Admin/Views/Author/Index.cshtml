@@ -61,9 +61,14 @@
                                 </td>
                                 <td>
                                     <a asp-action="Update" asp-route-id="@author.Id" class="btn btn-sm btn-warning">Update</a>
-                                    <form asp-action="Delete" asp-route-id="@author.Id" method="post" class="d-inline">
+                                    <form asp-action="Delete" asp-route-id="@author.Id" method="post" class="d-inline delete-form" id="deleteAuthorForm">
                                         @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                        <button type="button"
+                                                class="btn btn-sm btn-danger delete-author-btn"
+                                                data-author-id="@author.Id"
+                                                data-author-name="@author.Name">
+                                            Delete
+                                        </button>
                                     </form>
                                 </td>
                             </tr>
@@ -103,4 +108,33 @@
             </li>
         </ul>
     </nav>
+}
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.querySelectorAll('.delete-author-btn').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const authorId = this.getAttribute('data-author-id');
+                const authorName = this.getAttribute('data-author-name');
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: `You are about to delete ${authorName}!`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then(function (result) {
+                    if (result.isConfirmed) {
+                        const form = document.getElementById('deleteAuthorForm');
+                        form.action = `/Admin/Author/Delete/${authorId}`;
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
 }
