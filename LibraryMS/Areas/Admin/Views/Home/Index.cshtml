@@ -1,3 +1,229 @@
-﻿<h1>
-    Welcome to the Admin Dashboard
-</h1>
+﻿@model LibraryMS.ViewModels.AdminDashboardViewModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-0">Admin Dashboard</h4>
+        <small class="text-muted">Welcome back, here is what is happening in your library.</small>
+    </div>
+    <a asp-area="Admin" asp-controller="Book" asp-action="Create" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-lg me-1"></i> Add Book
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <a asp-area="Admin" asp-controller="Book" asp-action="Index" class="text-decoration-none">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <span class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                        <i class="bi bi-book fs-4"></i>
+                    </span>
+                    <div>
+                        <small class="text-muted d-block">Total Books</small>
+                        <span class="fs-4 fw-bold text-dark">@Model.TotalBooks</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <a asp-area="Admin" asp-controller="Author" asp-action="Index" class="text-decoration-none">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <span class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                        <i class="bi bi-person fs-4"></i>
+                    </span>
+                    <div>
+                        <small class="text-muted d-block">Authors</small>
+                        <span class="fs-4 fw-bold text-dark">@Model.TotalAuthors</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="text-decoration-none">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <span class="rounded-circle bg-warning bg-opacity-10 text-warning d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                        <i class="bi bi-tags fs-4"></i>
+                    </span>
+                    <div>
+                        <small class="text-muted d-block">Categories</small>
+                        <span class="fs-4 fw-bold text-dark">@Model.TotalCategories</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <a asp-area="Admin" asp-controller="Publisher" asp-action="Index" class="text-decoration-none">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body d-flex align-items-center gap-3">
+                    <span class="rounded-circle bg-info bg-opacity-10 text-info d-flex align-items-center justify-content-center" style="width: 52px; height: 52px;">
+                        <i class="bi bi-building fs-4"></i>
+                    </span>
+                    <div>
+                        <small class="text-muted d-block">Publishers</small>
+                        <span class="fs-4 fw-bold text-dark">@Model.TotalPublishers</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <small class="text-muted d-block">Copies in Stock</small>
+                <span class="fs-4 fw-bold">@Model.TotalQuantity</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <small class="text-muted d-block">Out of Stock</small>
+                <span class="fs-4 fw-bold @(Model.OutOfStockBooks > 0 ? "text-danger" : "text-success")">@Model.OutOfStockBooks</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <small class="text-muted d-block">Inventory Value</small>
+                <span class="fs-4 fw-bold text-success">@Model.InventoryValue.ToString("C")</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-bold">Quick Actions</div>
+    <div class="card-body d-flex flex-wrap gap-2">
+        <a asp-area="Admin" asp-controller="Book" asp-action="Create" class="btn btn-outline-primary">
+            <i class="bi bi-book"></i> Add Book
+        </a>
+        <a asp-area="Admin" asp-controller="Author" asp-action="Create" class="btn btn-outline-success">
+            <i class="bi bi-person-plus"></i> Add Author
+        </a>
+        <a asp-area="Admin" asp-controller="Category" asp-action="Create" class="btn btn-outline-warning">
+            <i class="bi bi-tag"></i> Add Category
+        </a>
+        <a asp-area="Admin" asp-controller="Publisher" asp-action="Create" class="btn btn-outline-info">
+            <i class="bi bi-building-add"></i> Add Publisher
+        </a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Recently Added Books</span>
+                <a asp-area="Admin" asp-controller="Book" asp-action="Index" class="btn btn-sm btn-outline-secondary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 70px;">Cover</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.RecentBooks.Any())
+                            {
+                                foreach (var book in Model.RecentBooks)
+                                {
+                                    <tr>
+                                        <td>
+                                            @if (!string.IsNullOrWhiteSpace(book.CoverImage))
+                                            {
+                                                <img src="@book.CoverImage" alt="@book.Title"
+                                                     style="width: 38px; height: 55px; object-fit: cover;"
+                                                     class="rounded border" />
+                                            }
+                                            else
+                                            {
+                                                <div class="d-flex align-items-center justify-content-center rounded bg-light text-muted"
+                                                     style="width: 38px; height: 55px;">
+                                                    <i class="bi bi-book"></i>
+                                                </div>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a asp-area="Admin" asp-controller="Book" asp-action="Details" asp-route-id="@book.Id"
+                                               class="fw-semibold text-decoration-none">
+                                                @book.Title
+                                            </a>
+                                        </td>
+                                        <td>@book.Author?.Name</td>
+                                        <td><span class="badge bg-primary">@book.Category?.Name</span></td>
+                                        <td>@book.Quantity</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">No books added yet.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white fw-bold">
+                <i class="bi bi-exclamation-triangle text-warning"></i> Low Stock
+            </div>
+            <div class="card-body">
+                @if (Model.LowStockBooks.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var book in Model.LowStockBooks)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <a asp-area="Admin" asp-controller="Book" asp-action="Details" asp-route-id="@book.Id"
+                                   class="text-decoration-none">
+                                    @book.Title
+                                </a>
+                                <span class="badge @(book.Quantity == 0 ? "bg-danger" : "bg-warning text-dark")">
+                                    @book.Quantity left
+                                </span>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-check-circle text-success"></i>
+                        All books have enough stock.
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

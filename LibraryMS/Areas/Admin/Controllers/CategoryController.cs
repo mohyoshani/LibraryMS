@@ -84,7 +84,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             var category = await _categoryRepo.GetOneAsync(x => x.Id == id);
             if (category is null)
             {
-                return View();
+                return NotFound();
             }
             return View(category);
         }
@@ -95,7 +95,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             
            if(category is null)
             {
-                return View();
+                return View(category);
             }
             _categoryRepo.Update(category);
             await _categoryRepo.CommitChangesAsync(cancellationToken: default);
@@ -109,7 +109,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             var category = await _categoryRepo.GetOneAsync(x => x.Id == id , cancellationToken: default , false , a=>a.Include(b=>b.Books));
             if (category is null)
             {
-                return View();
+                return NotFound();
             }
             return View(category);
         }

@@ -55,7 +55,7 @@ namespace LibraryMS.Areas.Admin.Controllers
         {
             if(!ModelState.IsValid)
             {
-                return View();
+                return View(author);
             }
 
             await _authorRepo.CreateAsync(author , cancellationToken: default);
@@ -86,7 +86,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             var author = await _authorRepo.GetOneAsync(a => a.Id == id, cancellationToken: default);
             if (author is null)
             {
-                return View();
+                return NotFound();
             }
             return View(author);
         }
@@ -97,7 +97,7 @@ namespace LibraryMS.Areas.Admin.Controllers
         {
             if (author is null)
             {
-                return View();
+                return View(author);
             }
             _authorRepo.Update(author);
             await _authorRepo.CommitChangesAsync(cancellationToken: default);
@@ -111,7 +111,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             var author = await _authorRepo.GetOneAsync(a => a.Id == id, cancellationToken: default, Tracked: false, a => a.Include(a => a.Books));
             if (author is null)
             {
-                return View();
+                return NotFound();
             }
             return View(author);
         }

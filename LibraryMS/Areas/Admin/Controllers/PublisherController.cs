@@ -45,7 +45,7 @@
         {
             if (!ModelState.IsValid)
             {
-                return View();
+                return View(publisher);
             }
 
             await _publisherRepo.CreateAsync(publisher, cancellationToken: default);
@@ -61,7 +61,7 @@
             var publisher = await _publisherRepo.GetOneAsync(p => p.Id == id, cancellationToken: default);
             if (publisher is null)
             {
-                return View();
+                return NotFound();
             }
 
             return View(publisher);
@@ -73,7 +73,7 @@
         {
             if (!ModelState.IsValid)
             {
-                return View();
+                return View(publisher);
             }
              _publisherRepo.Update(publisher);
             await _publisherRepo.CommitChangesAsync(cancellationToken: default);
@@ -101,7 +101,7 @@
             var publisher = await _publisherRepo.GetOneAsync(x => x.Id == id, cancellationToken: default, false, a => a.Include(b => b.Books));
             if (publisher is null)
             {
-                return View();
+                return NotFound();
             }
             return View(publisher);
         }
