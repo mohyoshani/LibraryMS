@@ -17,7 +17,7 @@
 
 <form method="get" asp-area="Admin" asp-controller="Book" asp-action="Index" class="row g-2 mb-3">
     <div class="col-sm-8 col-md-6">
-        <input type="text" name="query" value="@Model.query" class="form-control form-control-sm" placeholder="Search by title or ISBN..." />
+        <input type="text" name="query" value="@Model.query" class="form-control form-control-sm" placeholder="Search by title,ISBN, or author ..." />
     </div>
     <div class="col-auto">
         <button type="submit" class="btn btn-dark btn-sm">
@@ -63,7 +63,8 @@
                                 <td>@book.Price.ToString("C")</td>
                                 <td>@book.Quantity</td>
                                 <td>@book.PublishedDate.ToString("yyyy-MM-dd")</td>
-                                <td>
+                            @*     <td>
+                                    <a asp-area="Admin" asp-controller="Book" asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-info text-white">Details</a>
                                     <a asp-area="Admin" asp-controller="Book" asp-action="Update" asp-route-id="@book.Id" class="btn btn-sm btn-warning">Update</a>
                                     <button type="button"
                                             class="btn btn-sm btn-danger delete-book-btn"
@@ -71,6 +72,26 @@
                                             data-book-title="@book.Title">
                                         Delete
                                     </button>
+                                </td> *@
+
+                                <td>
+                                    <div class="d-flex gap-1 flex-nowrap">
+                                        <a asp-area="Admin" asp-controller="Book" asp-action="Details" asp-route-id="@book.Id"
+                                           class="btn btn-sm btn-outline-info" title="Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-area="Admin" asp-controller="Book" asp-action="Update" asp-route-id="@book.Id"
+                                           class="btn btn-sm btn-outline-warning" title="Update">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger delete-book-btn"
+                                                data-book-id="@book.Id"
+                                                data-book-title="@book.Title"
+                                                title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         }
@@ -117,9 +138,10 @@
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
+   
         document.querySelectorAll('.delete-book-btn').forEach(function (button) {
             button.addEventListener('click', function () {
-                const bookId = this.getAttribute('data-book-id');
+                const bookId =this.getAttribute('data-book-id');
                 const bookTitle = this.getAttribute('data-book-title');
 
                 Swal.fire({

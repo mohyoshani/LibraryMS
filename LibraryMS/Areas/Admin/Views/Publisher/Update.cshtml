@@ -1,0 +1,63 @@
+﻿@model LibraryMS.Models.Publisher
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Update Publisher";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-0">Update Publisher</h4>
+        <small class="text-muted">Edit publisher information</small>
+    </div>
+    <a asp-area="Admin" asp-controller="Publisher" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        Back to Publishers
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <form asp-area="Admin" asp-controller="Publisher" asp-action="Update" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" maxlength="150" placeholder="Enter publisher name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="country" class="form-label">Country</label>
+                    <input asp-for="country" class="form-control" maxlength="100" placeholder="Enter country" />
+                    <span asp-validation-for="country" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" maxlength="250" placeholder="Enter address" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Phone" class="form-label"></label>
+                    <input asp-for="Phone" type="tel" class="form-control" maxlength="30" placeholder="Enter phone number" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-warning">
+                <i class="bi bi-pencil-square"></i> Update Publisher
+            </button>
+            <a asp-area="Admin" asp-controller="Publisher" asp-action="Index" class="btn btn-outline-secondary">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

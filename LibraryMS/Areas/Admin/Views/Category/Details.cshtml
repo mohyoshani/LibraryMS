@@ -1,0 +1,104 @@
+﻿@model LibraryMS.Models.Category
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-0">Category Details</h4>
+        <small class="text-muted">View category information and books</small>
+    </div>
+    <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        Back to Categories
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <span class="badge bg-primary mb-2">Category</span>
+                <h3 class="fw-bold mb-0">@Model.Name</h3>
+            </div>
+            <span class="badge bg-info text-dark fs-6">
+                @(Model.Books?.Count ?? 0) Books
+            </span>
+        </div>
+
+        <hr />
+
+        <a asp-area="Admin" asp-controller="Category" asp-action="Update" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil-square"></i> Update Category
+        </a>
+        <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary">
+            Back to Categories
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-bold">
+        Books in @Model.Name
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 80px;">Cover</th>
+                        <th>Title</th>
+                        <th>ISBN</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Published Date</th>
+                        <th style="width: 90px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Books != null && Model.Books.Any())
+                    {
+                        foreach (var book in Model.Books)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(book.CoverImage))
+                                    {
+                                        <img src="@book.CoverImage" alt="@book.Title"
+                                             style="width: 45px; height: 65px; object-fit: cover;"
+                                             class="rounded border" />
+                                    }
+                                    else
+                                    {
+                                        <div class="d-flex align-items-center justify-content-center rounded bg-light text-muted"
+                                             style="width: 45px; height: 65px;">
+                                            <i class="bi bi-book"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td class="fw-semibold">@book.Title</td>
+                                <td>@book.ISBN</td>
+                                <td>@book.Price.ToString("C")</td>
+                                <td>@book.Quantity</td>
+                                <td>@book.PublishedDate.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    <a asp-area="Admin" asp-controller="Book" asp-action="Details" asp-route-id="@book.Id"
+                                       class="btn btn-sm btn-outline-info" title="Book Details">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">No books found in this category.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

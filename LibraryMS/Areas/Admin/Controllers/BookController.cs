@@ -26,7 +26,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             var filter = query?.ToLower().Trim();
             if (!string.IsNullOrEmpty(filter))
             {
-                books = await _bookRepo.GetAllAsync(b => b.Title.Contains(filter) || b.ISBN.Contains(filter), cancellationToken: default, Tracked: false);
+                books = await _bookRepo.GetAllAsync(b => b.Title.Contains(filter) || b.ISBN.Contains(filter) || b.Author.Name.Contains(filter), cancellationToken: default, Tracked: false);
             }
 
             //Pagination
@@ -116,7 +116,7 @@ namespace LibraryMS.Areas.Admin.Controllers
             var authors = await _authorRepo.GetAllAsync(cancellationToken: default, Tracked: false);
             var publishers = await _publisherRepo.GetAllAsync(cancellationToken: default, Tracked: false);
             var categories = await _categoryRepo.GetAllAsync(cancellationToken: default, Tracked: false);
-            var image = book.CoverImage is not null ? await _fileHandler.GetOldFilePath(book.CoverImage) : string.Empty;
+    
 
             var viewModel = new UpdateBookViewModel
             {
@@ -190,8 +190,19 @@ namespace LibraryMS.Areas.Admin.Controllers
             }
             _bookRepo.Delete(book);
             await _bookRepo.CommitChangesAsync(cancellationToken: default);
-            TempData["Success"] = "Book deleted successfully.";
+            TempData["Error"] = "Book deleted successfully.";
             return RedirectToAction(nameof(Index));
         }
+
+        public async Task<IActionResult> Details(int id)
+        {
+            var book = await _bookRepo.GetOneAsync(b => b.Id == id, cancellationToken: default, Tracked: false, includes: b => b.Include(b => b.Author).Include(b => b.Publisher).Include(b => b.Category));
+            if (book == null)
+            {
+                return NotFound();
+            }
+            return View(book);
+        }
+
     }
 }

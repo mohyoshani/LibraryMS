@@ -12,19 +12,19 @@
         /// <returns>The relative path of the stored file.</returns>
         Task<string> CreateFileAsync(IFormFile file);
 
-        /// <summary>
-        /// Gets the full file system path for a file, given the relative path previously returned by
-        /// <see cref="CreateFileAsync"/>.
-        /// </summary>
-        /// <param name="oldFileName">The relative path of the existing file.</param>
-        /// <returns>The full file system path.</returns>
-        Task<string> GetOldFilePath(string oldFileName);
+        ///// <summary>
+        ///// Gets the full file system path for a file, given the relative path previously returned by
+        ///// <see cref="CreateFileAsync"/>.
+        ///// </summary>
+        ///// <param name="oldFileName">The relative path of the existing file.</param>
+        ///// <returns>The full file system path.</returns>
+        //Task<string> GetOldFilePath(string oldFileName);
 
-        /// <summary>
-        /// Deletes an existing file given its relative path.
-        /// </summary>
-        /// <param name="oldFileName">The relative path of the existing file.</param>
-        /// <returns>True if the file was found and deleted; false if it did not exist.</returns>
-        Task<bool> DeleteOldFile(string oldFileName);
+        ///// <summary>
+        ///// Deletes an existing file given its relative path.
+        ///// </summary>
+        ///// <param name="oldFileName">The relative path of the existing file.</param>
+        ///// <returns>True if the file was found and deleted; false if it did not exist.</returns>
+        //Task<bool> DeleteOldFile(string oldFileName);
     }
 }

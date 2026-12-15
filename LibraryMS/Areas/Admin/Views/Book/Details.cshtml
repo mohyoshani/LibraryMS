@@ -1,0 +1,111 @@
+﻿@model LibraryMS.Models.Book
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-0">Book Details</h4>
+        <small class="text-muted">View book information</small>
+    </div>
+    <a asp-area="Admin" asp-controller="Book" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+        Back to Books
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                @if (!string.IsNullOrWhiteSpace(Model.CoverImage))
+                {
+                    <img src="@Model.CoverImage" alt="@Model.Title"
+                         class="img-fluid rounded shadow-sm"
+                         style="max-height: 420px; object-fit: cover;" />
+                }
+                else
+                {
+                    <div class="d-flex align-items-center justify-content-center rounded bg-light text-muted"
+                         style="height: 320px;">
+                        <div>
+                            <i class="bi bi-book fs-1 d-block mb-2"></i>
+                            No Cover Image
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="col-md-8">
+                <span class="badge bg-primary mb-2">@Model.Category?.Name</span>
+                <h3 class="fw-bold">@Model.Title</h3>
+                <p class="text-muted mb-3">by <span class="fw-semibold text-dark">@Model.Author?.Name</span></p>
+
+                <p class="mb-4">@Model.Description</p>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="border rounded p-3 h-100">
+                            <small class="text-muted d-block">Price</small>
+                            <span class="fs-5 fw-bold text-success">@Model.Price.ToString("C")</span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="border rounded p-3 h-100">
+                            <small class="text-muted d-block">Quantity</small>
+                            <span class="fs-5 fw-bold">@Model.Quantity</span>
+                            @if (Model.Quantity > 0)
+                            {
+                                <span class="badge bg-success ms-1">In Stock</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger ms-1">Out of Stock</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="border rounded p-3 h-100">
+                            <small class="text-muted d-block">Published Date</small>
+                            <span class="fw-semibold">@Model.PublishedDate.ToString("dd MMM yyyy")</span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="border rounded p-3 h-100">
+                            <small class="text-muted d-block">ISBN</small>
+                            <span class="fw-semibold">@Model.ISBN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="table table-borderless mb-4">
+                    <tbody>
+                        <tr>
+                            <th class="text-muted" style="width: 160px;">Author</th>
+                            <td>@Model.Author?.Name</td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted">Publisher</th>
+                            <td>@Model.Publisher?.Name</td>
+                        </tr>
+                        <tr>
+                            <th class="text-muted">Category</th>
+                            <td>@Model.Category?.Name</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <a asp-area="Admin" asp-controller="Book" asp-action="Update" asp-route-id="@Model.Id" class="btn btn-warning">
+                    <i class="bi bi-pencil-square"></i> Update Book
+                </a>
+                <a asp-area="Admin" asp-controller="Book" asp-action="Index" class="btn btn-outline-secondary">
+                    Back to Books
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -6,10 +6,12 @@
         private const long MaxFileSize = 20 * 1024 * 1024; 
         private readonly string[] _allowedExtensions = [ ".jpg", ".jpeg", ".png"];
         private readonly ILogger<FileHandler> _logger;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public FileHandler(ILogger<FileHandler> logger)
+        public FileHandler(ILogger<FileHandler> logger, IWebHostEnvironment webHostEnvironment)
         {
             _logger = logger;
+            _webHostEnvironment = webHostEnvironment;
         }
         public async Task<string> CreateFileAsync(IFormFile file)
         {
@@ -38,7 +40,8 @@
             var fileName = $"{Guid.NewGuid()}{extension}";
 
             //filePath
-            var folderPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images");
+            // allow me to store the images in the wwwroot/images folder and ensure the location of wwwroot
+            var folderPath = Path.Combine(_webHostEnvironment.WebRootPath, "images"); 
             if (!Directory.Exists(folderPath))
             {
                 Directory.CreateDirectory(folderPath);
@@ -53,22 +56,23 @@
 
         }
 
-        public async Task<bool> DeleteOldFile(string oldFileName)
-        {
+        //public async Task<bool> DeleteOldFile(string oldFileName)
+        //{
 
-            var filePath = await GetOldFilePath(oldFileName);
-            if (File.Exists(filePath))
-            {
-                File.Delete(filePath);
-                return true;
-            }
-            return false;
-        }
+        //    var filePath = await GetOldFilePath(oldFileName);
+        //    if (File.Exists(filePath))
+        //    {
+        //        File.Delete(filePath);
+        //        return true;
+        //    }
+        //    return false;
+        //}
 
-        public async Task<string> GetOldFilePath(string oldFileName)
-        {
-            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", oldFileName);
-            return filePath;
-        }
+        //public async Task<string> GetOldFilePath(string oldFileName)
+        //{
+        //    // allow me to store the images in the wwwroot/images folder and ensure the location of wwwroot
+        //    var filePath = Path.Combine(_webHostEnvironment.WebRootPath, "images", oldFileName);
+        //    return filePath;
+        //}
     }
 }

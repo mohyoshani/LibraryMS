@@ -10,7 +10,7 @@
         }
         public async Task<IActionResult> Index(int page = 1, string? query = null)
         {
-            var publishers = await _publisherRepo.GetAllAsync(cancellationToken: default, Tracked: false);
+            var publishers = await _publisherRepo.GetAllAsync(null,cancellationToken: default, Tracked: false, p=>p.Include(p=>p.Books));
 
             var filter = query?.ToLower().Trim();
             if (!string.IsNullOrEmpty(filter))
@@ -80,7 +80,8 @@
             TempData["Success"] = "Publisher updated successfully.";
             return RedirectToAction(nameof(Index));
         }
-
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
             var publisher = await _publisherRepo.GetOneAsync(p => p.Id == id, cancellationToken: default);
@@ -92,6 +93,17 @@
             await _publisherRepo.CommitChangesAsync(cancellationToken: default);
             TempData["Success"] = "Publisher deleted successfully.";
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            var publisher = await _publisherRepo.GetOneAsync(x => x.Id == id, cancellationToken: default, false, a => a.Include(b => b.Books));
+            if (publisher is null)
+            {
+                return View();
+            }
+            return View(publisher);
         }
     }
 }

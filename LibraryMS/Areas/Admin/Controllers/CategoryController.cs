@@ -16,7 +16,7 @@ namespace LibraryMS.Areas.Admin.Controllers
         public async Task<IActionResult> Index(int page = 1, string? query = null)
         {
 
-            var categories = await _categoryRepo.GetAllAsync( cancellationToken: default,Tracked: false);
+            var categories = await _categoryRepo.GetAllAsync( null ,cancellationToken: default,Tracked: false , c =>c.Include(c=>c.Books));
 
             //search 
             if (!string.IsNullOrEmpty(query)) 
@@ -63,7 +63,8 @@ namespace LibraryMS.Areas.Admin.Controllers
             TempData["Success"] = "Category created successfully.";
             return RedirectToAction(nameof(Index));
         }
-
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {
             var category = await _categoryRepo.GetOneAsync(x=>x.Id == id);
@@ -100,6 +101,17 @@ namespace LibraryMS.Areas.Admin.Controllers
             await _categoryRepo.CommitChangesAsync(cancellationToken: default);
             TempData["Success"] = "Category updated successfully.";
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            var category = await _categoryRepo.GetOneAsync(x => x.Id == id , cancellationToken: default , false , a=>a.Include(b=>b.Books));
+            if (category is null)
+            {
+                return View();
+            }
+            return View(category);
         }
     }
 }

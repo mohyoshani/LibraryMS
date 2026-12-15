@@ -60,15 +60,23 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <a asp-action="Update" asp-route-id="@author.Id" class="btn btn-sm btn-warning">Update</a>
-                                    
-                                    <button type="button"
-                                            class="btn btn-sm btn-danger delete-author-btn"
-                                            data-author-id="@author.Id"
-                                            data-author-name="@author.Name">
-                                        Delete
-                                    </button>
-                             
+                                    <div class="d-flex gap-1 flex-nowrap">
+                                        <a asp-area="Admin" asp-controller="Author" asp-action="Details" asp-route-id="@author.Id"
+                                           class="btn btn-sm btn-outline-info" title="Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a asp-area="Admin" asp-controller="Author" asp-action="Update" asp-route-id="@author.Id"
+                                           class="btn btn-sm btn-outline-warning" title="Update">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-danger delete-author-btn"
+                                                data-author-id="@author.Id"
+                                                data-author-name="@author.Name"
+                                                title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                         }

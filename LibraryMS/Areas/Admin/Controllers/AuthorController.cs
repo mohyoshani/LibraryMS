@@ -105,5 +105,15 @@ namespace LibraryMS.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Details(int id)
+        {
+            var author = await _authorRepo.GetOneAsync(a => a.Id == id, cancellationToken: default, Tracked: false, a => a.Include(a => a.Books));
+            if (author is null)
+            {
+                return View();
+            }
+            return View(author);
+        }
     }
 }

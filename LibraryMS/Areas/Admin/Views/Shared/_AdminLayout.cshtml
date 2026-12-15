@@ -17,6 +17,39 @@
     @await RenderSectionAsync("Styles", required: false)
 
     <style>
+        .sidebar button.nav-item-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px 12px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #adb5bd;
+            text-align: left;
+            margin-bottom: 6px;
+        }
+
+            .sidebar button.nav-item-link:hover {
+                background-color: #0d6efd;
+                color: #fff;
+            }
+
+            .sidebar button.nav-item-link .bi-chevron-down {
+                margin-left: auto;
+                transition: transform 0.2s ease;
+            }
+
+            .sidebar button.nav-item-link[aria-expanded="true"] .bi-chevron-down {
+                transform: rotate(180deg);
+            }
+
+        .sidebar a.submenu-link {
+            margin-left: 18px;
+            font-size: 0.95rem;
+        }
+
         body {
             margin: 0;
             background-color: #f4f6f9;
@@ -83,22 +116,52 @@
                 <i class="bi bi-grid-1x2-fill text-primary me-2"></i>Admin Panel
             </h5>
 
-            <a asp-controller="Admin" asp-action="Index" class="nav-item-link">
+            @{
+                var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+                var tablesOpen = currentController is "Book" or "Author" or "Category" or "Publisher";
+            }
+
+            <a asp-area="Admin" asp-controller="Home" asp-action="Index"
+               class="nav-item-link @(currentController == "Home" ? "active" : "")">
                 <i class="bi bi-speedometer2"></i>
                 <span>Dashboard</span>
             </a>
 
-            <a asp-controller="Admin" asp-action="Tables" class="nav-item-link">
+            <button type="button" class="nav-item-link"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#tablesMenu"
+                    aria-expanded="@tablesOpen.ToString().ToLower()"
+                    aria-controls="tablesMenu">
                 <i class="bi bi-table"></i>
                 <span>Tables</span>
-            </a>
+                <i class="bi bi-chevron-down"></i>
+            </button>
 
-            <!--
-            <a asp-controller="Books" asp-action="Index" class="nav-item-link">
-                <i class="bi bi-book"></i>
-                <span>Books</span>
-            </a>
-            -->
+            <div id="tablesMenu" class="collapse @(tablesOpen ? "show" : "")">
+                <a asp-area="Admin" asp-controller="Book" asp-action="Index"
+                   class="nav-item-link submenu-link @(currentController == "Book" ? "active" : "")">
+                    <i class="bi bi-book"></i>
+                    <span>Books</span>
+                </a>
+
+                <a asp-area="Admin" asp-controller="Author" asp-action="Index"
+                   class="nav-item-link submenu-link @(currentController == "Author" ? "active" : "")">
+                    <i class="bi bi-person"></i>
+                    <span>Authors</span>
+                </a>
+
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index"
+                   class="nav-item-link submenu-link @(currentController == "Category" ? "active" : "")">
+                    <i class="bi bi-tags"></i>
+                    <span>Categories</span>
+                </a>
+
+                <a asp-area="Admin" asp-controller="Publisher" asp-action="Index"
+                   class="nav-item-link submenu-link @(currentController == "Publisher" ? "active" : "")">
+                    <i class="bi bi-building"></i>
+                    <span>Publishers</span>
+                </a>
+            </div>
         </aside>
 
         <!-- Right Area: Topbar + Content -->
